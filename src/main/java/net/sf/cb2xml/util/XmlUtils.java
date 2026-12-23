@@ -57,6 +57,9 @@ public class XmlUtils {
   public static Document fileToDom(String fileName) {
     try {
       DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+      factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
+      factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+      //factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_STYLESHEET, false);
       return factory.newDocumentBuilder().parse(new File(fileName));
     }
     catch (Exception e) {

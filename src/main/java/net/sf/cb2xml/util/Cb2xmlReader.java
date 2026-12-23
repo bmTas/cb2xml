@@ -21,6 +21,11 @@ public class Cb2xmlReader {
 	
 	public Copybook parseCobolCopybook(Reader reader) throws XMLStreamException {
     	XMLInputFactory f = XMLInputFactory.newInstance();
+		f.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+		f.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+		f.setXMLResolver((publicId, systemId, baseURI, namespace) -> {
+		    throw new XMLStreamException("External references are not allowed");
+		});
 		return parseCobolCopybook(
 				f.createXMLStreamReader(reader), 
 				new ItemBuilder());
